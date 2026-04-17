@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Štěpán Jaroš + ChatGPT (GPT-4) / Claude Sonnet 4.5">
+    <title>Svět kávy ☕</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #3e2723;
+            line-height: 1.6;
+        }
+
+      
+        .overlay {
+            background-color: rgba(255, 248, 240, 0.92);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6f4e37, #3e2723);
+            color: #fff8f0;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #6f4e37;
+            border-bottom: 3px solid #c8a27a;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #d7ccc8;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            color: #3e2723;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #6f4e37;
+            color: #fff8f0;
+        }
+
+        section {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+    
+        .accordion {
+            margin: 20px 0;
+        }
+
+        .accordion-item {
+            background-color: #efebe9;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            border-left: 5px solid #6f4e37;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #3e2723;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .accordion-header:hover {
+            background-color: #d7ccc8;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 20px;
+        }
+
+        .accordion-content.active {
+            max-height: 300px;
+            padding: 15px 20px;
+        }
+
+        .accordion-header .icon {
+            font-size: 1.5em;
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.open .icon {
+            transform: rotate(45deg);
+        }
+
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #fff8f0, #efebe9);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6f4e37;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 2px solid #6f4e37;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background-color: #6f4e37;
+            color: #fff8f0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #fff8f0;
+            background-color: #3e2723;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <header id="top">
+            <h1>☕ Svět kávy</h1>
+            <p style="font-size: 1.2em;">Objevte kouzlo zrn, která probouzí svět</p>
+        </header>
+
+        <nav>
+            <a href="#historie">📜 Historie</a>
+            <a href="#druhy">🌱 Druhy kávy</a>
+            <a href="#priprava">🍶 Příprava</a>
+            <a href="#galerie">🖼️ Karty</a>
+        </nav>
+
+        <section id="uvod">
+            <h2>Vítejte v království kávy</h2>
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800" alt="Šálek kávy" class="hero-img">
+            <p>Káva je jedním z nejpopulárnějších nápojů na světě. Její bohatá chuť, omamná vůně a povzbuzující účinky z ní dělají každodenního společníka milionů lidí. Pojďme společně prozkoumat její fascinující svět.</p>
+        </section>
+
+        <section id="historie">
+            <h2>📜 Historie kávy</h2>
+            <h3>Odkud káva pochází?</h3>
+            <p>Káva pochází z Etiopie, kde podle legendy pastevec Kaldi objevil, že jeho kozy po požití červených bobulí byly plné energie. Z Etiopie se káva rozšířila do Jemenu v 15. století a postupně dobyla celý svět.</p>
+            <p>V Evropě se káva poprvé objevila v 17. století a rychle se stala oblíbeným nápojem v kavárnách, které se staly centrem společenského a intelektuálního života.</p>
+            <a href="#top" class="back-link">⬆ Zpět nahoru</a>
+        </section>
+
+        <section id="druhy">
+            <h2>🌱 Druhy kávy - Akordeon</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Arabica</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Arabica je nejrozšířenější druh kávy na světě (cca 60-70 % produkce). Má jemnou, aromatickou chuť s nižším obsahem kofeinu. Roste ve vyšších nadmořských výškách.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Robusta</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Robusta má silnější, hořčejší chuť a obsahuje téměř dvakrát více kofeinu než Arabica. Často se používá v espressu pro vytvoření bohaté pěny (crema).</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Liberica</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Liberica je vzácný druh kávy s unikátní, kouřovou a ovocnou chutí. Pěstuje se především ve Filipínách a Malajsii.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Excelsa</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Excelsa přináší komplexní, ovocné a nakyslé tóny. Často se používá ve směsích pro přidání hloubky a zajímavosti výsledné chuti.</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#top" class="back-link">⬆ Zpět nahoru</a>
+        </section>
+
+        <section id="priprava">
+            <h2>🍶 Způsoby přípravy</h2>
+            <p>Existuje mnoho způsobů, jak připravit perfektní šálek kávy. Každá metoda přináší odlišnou chuť a zážitek.</p>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>☕ Espresso</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Základ všech kávových nápojů. Voda pod vysokým tlakem protéká jemně mletou kávou a vytváří koncentrovaný nápoj s bohatou cremou.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🫖 French Press</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Jednoduchá a oblíbená metoda. Hrubě mletá káva se zalije horkou vodou, nechá louhovat 4 minuty a poté se oddělí pístem.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>💧 V60 - Pour Over</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Metoda filtrace, která zdůrazňuje jemné chuťové tóny kávy. Vyžaduje trpělivost a přesnost, ale výsledek stojí za to.</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#top" class="back-link">⬆ Zpět nahoru</a>
+        </section>
+
+        <section id="galerie">
+            <h2>🖼️ Oblíbené nápoje - Karty</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="emoji">☕</div>
+                    <h3>Espresso</h3>
+                    <p>Silné, koncentrované a plné chuti.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🥛</div>
+                    <h3>Cappuccino</h3>
+                    <p>Espresso s mléčnou pěnou v dokonalé harmonii.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🍼</div>
+                    <h3>Latte</h3>
+                    <p>Jemné, krémové s převahou horkého mléka.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🍫</div>
+                    <h3>Mocha</h3>
+                    <p>Sladká kombinace kávy a čokolády.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🧊</div>
+                    <h3>Iced Coffee</h3>
+                    <p>Osvěžující ledová káva pro horké dny.</p>
+                </div>
+                <div class="card">
+                    <div class="emoji">🥥</div>
+                    <h3>Flat White</h3>
+                    <p>Jemné mléko s výrazným espresso základem.</p>
+                </div>
+            </div>
+            <a href="#top" class="back-link">⬆ Zpět nahoru</a>
+        </section>
+
+        <footer>
+            <p>© 2026 Svět kávy | Vytvořeno s AI a Štěpánem s láskou k dobré kávě ☕</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            
+            document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+            
+            
+            if (!isActive) {
+                content.classList.add('active');
+                header.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
